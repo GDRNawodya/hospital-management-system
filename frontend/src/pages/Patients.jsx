@@ -51,7 +51,7 @@ export default function Patients() {
   };
 
   return (
-    <div style={{ padding: 20, fontFamily: 'sans-serif' }}>
+    <div className="card" style={{ maxWidth: 700, margin: '30px auto' }}>
       <h2>Patients</h2>
 
       <form onSubmit={handleSubmit} style={{ marginBottom: 30, maxWidth: 400 }}>
@@ -59,21 +59,21 @@ export default function Patients() {
         <input
           name="full_name" placeholder="Full Name" value={form.full_name}
           onChange={handleChange} required
-          style={{ width: '100%', padding: 8, marginBottom: 8 }}
+          style={{ width: '100%', marginBottom: 10 }}
         />
         <input
           name="nic" placeholder="NIC" value={form.nic}
           onChange={handleChange}
-          style={{ width: '100%', padding: 8, marginBottom: 8 }}
+          style={{ width: '100%', marginBottom: 10 }}
         />
         <input
           name="dob" type="date" value={form.dob}
           onChange={handleChange}
-          style={{ width: '100%', padding: 8, marginBottom: 8 }}
+          style={{ width: '100%', marginBottom: 10 }}
         />
         <select
           name="gender" value={form.gender} onChange={handleChange}
-          style={{ width: '100%', padding: 8, marginBottom: 8 }}
+          style={{ width: '100%', marginBottom: 10 }}
         >
           <option value="">Select Gender</option>
           <option value="Male">Male</option>
@@ -82,15 +82,15 @@ export default function Patients() {
         <input
           name="phone" placeholder="Phone" value={form.phone}
           onChange={handleChange}
-          style={{ width: '100%', padding: 8, marginBottom: 8 }}
+          style={{ width: '100%', marginBottom: 10 }}
         />
         <input
           name="address" placeholder="Address" value={form.address}
           onChange={handleChange}
-          style={{ width: '100%', padding: 8, marginBottom: 8 }}
+          style={{ width: '100%', marginBottom: 10 }}
         />
-        {error && <p style={{ color: 'red' }}>{error}</p>}
-        <button type="submit" style={{ width: '100%', padding: 10 }}>
+        {error && <p style={{ color: '#dc2626', marginBottom: 10 }}>{error}</p>}
+        <button type="submit" style={{ width: '100%' }}>
           Add Patient
         </button>
       </form>
@@ -99,7 +99,7 @@ export default function Patients() {
       {loading ? (
         <p>Loading...</p>
       ) : (
-        <table border="1" cellPadding="8" style={{ borderCollapse: 'collapse', width: '100%' }}>
+        <table style={{ width: '100%' }}>
           <thead>
             <tr>
               <th>ID</th><th>Name</th><th>NIC</th><th>Phone</th><th>Gender</th><th>Action</th>
@@ -111,7 +111,10 @@ export default function Patients() {
                 <td>{p.id}</td><td>{p.full_name}</td><td>{p.nic}</td>
                 <td>{p.phone}</td><td>{p.gender}</td>
                 <td>
-                  <button onClick={() => handleDelete(p.id)} style={{ color: 'red' }}>
+                  <button
+                    onClick={() => handleDelete(p.id)}
+                    style={{ background: '#dc2626', padding: '6px 12px' }}
+                  >
                     Delete
                   </button>
                 </td>

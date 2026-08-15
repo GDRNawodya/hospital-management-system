@@ -23,25 +23,25 @@ export default function Login() {
   };
 
   return (
-    <div style={{ maxWidth: 400, margin: '80px auto', fontFamily: 'sans-serif' }}>
+    <div className="card" style={{ maxWidth: 400, margin: '80px auto' }}>
       <h2>Hospital Management System</h2>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} style={{ marginTop: 16 }}>
         <input
           type="text"
           placeholder="Username"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
-          style={{ width: '100%', padding: 8, marginBottom: 10 }}
+          style={{ width: '100%', marginBottom: 10 }}
         />
         <input
           type="password"
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          style={{ width: '100%', padding: 8, marginBottom: 10 }}
+          style={{ width: '100%', marginBottom: 10 }}
         />
-        {error && <p style={{ color: 'red' }}>{error}</p>}
-        <button type="submit" style={{ width: '100%', padding: 10 }}>
+        {error && <p style={{ color: '#dc2626', marginBottom: 10 }}>{error}</p>}
+        <button type="submit" style={{ width: '100%' }}>
           Login
         </button>
       </form>

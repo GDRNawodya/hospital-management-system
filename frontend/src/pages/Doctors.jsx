@@ -53,7 +53,7 @@ export default function Doctors() {
   };
 
   return (
-    <div style={{ padding: 20, fontFamily: 'sans-serif' }}>
+    <div className="card" style={{ maxWidth: 700, margin: '30px auto' }}>
       <h2>Doctors</h2>
 
       {user?.role === 'admin' ? (
@@ -62,37 +62,37 @@ export default function Doctors() {
           <input
             name="full_name" placeholder="Full Name" value={form.full_name}
             onChange={handleChange} required
-            style={{ width: '100%', padding: 8, marginBottom: 8 }}
+            style={{ width: '100%', marginBottom: 10 }}
           />
           <input
             name="specialty" placeholder="Specialty" value={form.specialty}
             onChange={handleChange}
-            style={{ width: '100%', padding: 8, marginBottom: 8 }}
+            style={{ width: '100%', marginBottom: 10 }}
           />
           <input
             name="phone" placeholder="Phone" value={form.phone}
             onChange={handleChange}
-            style={{ width: '100%', padding: 8, marginBottom: 8 }}
+            style={{ width: '100%', marginBottom: 10 }}
           />
           <input
             name="email" type="email" placeholder="Email" value={form.email}
             onChange={handleChange}
-            style={{ width: '100%', padding: 8, marginBottom: 8 }}
+            style={{ width: '100%', marginBottom: 10 }}
           />
-          {error && <p style={{ color: 'red' }}>{error}</p>}
-          <button type="submit" style={{ width: '100%', padding: 10 }}>
+          {error && <p style={{ color: '#dc2626', marginBottom: 10 }}>{error}</p>}
+          <button type="submit" style={{ width: '100%' }}>
             Add Doctor
           </button>
         </form>
       ) : (
-        <p style={{ color: 'gray' }}>Only admins can add doctors.</p>
+        <p style={{ color: 'var(--text)', marginBottom: 20 }}>Only admins can add doctors.</p>
       )}
 
       <h3>Doctor List</h3>
       {loading ? (
         <p>Loading...</p>
       ) : (
-        <table border="1" cellPadding="8" style={{ borderCollapse: 'collapse', width: '100%' }}>
+        <table style={{ width: '100%' }}>
           <thead>
             <tr>
               <th>ID</th><th>Name</th><th>Specialty</th><th>Phone</th><th>Email</th>
@@ -106,7 +106,10 @@ export default function Doctors() {
                 <td>{d.phone}</td><td>{d.email}</td>
                 {user?.role === 'admin' && (
                   <td>
-                    <button onClick={() => handleDelete(d.id)} style={{ color: 'red' }}>
+                    <button
+                      onClick={() => handleDelete(d.id)}
+                      style={{ background: '#dc2626', padding: '6px 12px' }}
+                    >
                       Delete
                     </button>
                   </td>
