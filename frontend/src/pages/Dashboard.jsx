@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function Dashboard() {
@@ -6,6 +7,10 @@ export default function Dashboard() {
   return (
     <div style={{ padding: 20, fontFamily: 'sans-serif' }}>
       <h2>Welcome, {user?.username} ({user?.role})</h2>
+      <nav style={{ marginBottom: 20 }}>
+        <Link to="/patients" style={{ marginRight: 15 }}>Patients</Link>
+        <Link to="/doctors">Doctors</Link>
+      </nav>
       <button onClick={logout}>Logout</button>
     </div>
   );
