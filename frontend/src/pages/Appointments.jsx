@@ -59,7 +59,7 @@ export default function Appointments() {
   };
 
   return (
-    <div style={{ padding: 20, fontFamily: 'sans-serif' }}>
+    <div className="card" style={{ maxWidth: 800, margin: '30px auto' }}>
       <h2>Appointments</h2>
 
       <form onSubmit={handleSubmit} style={{ marginBottom: 30, maxWidth: 400 }}>
@@ -67,7 +67,7 @@ export default function Appointments() {
 
         <select
           name="patient_id" value={form.patient_id} onChange={handleChange} required
-          style={{ width: '100%', padding: 8, marginBottom: 8 }}
+          style={{ width: '100%', marginBottom: 10 }}
         >
           <option value="">Select Patient</option>
           {patients.map((p) => (
@@ -77,7 +77,7 @@ export default function Appointments() {
 
         <select
           name="doctor_id" value={form.doctor_id} onChange={handleChange} required
-          style={{ width: '100%', padding: 8, marginBottom: 8 }}
+          style={{ width: '100%', marginBottom: 10 }}
         >
           <option value="">Select Doctor</option>
           {doctors.map((d) => (
@@ -88,17 +88,17 @@ export default function Appointments() {
         <input
           name="appointment_date" type="datetime-local" value={form.appointment_date}
           onChange={handleChange} required
-          style={{ width: '100%', padding: 8, marginBottom: 8 }}
+          style={{ width: '100%', marginBottom: 10 }}
         />
 
         <textarea
           name="notes" placeholder="Notes" value={form.notes}
           onChange={handleChange}
-          style={{ width: '100%', padding: 8, marginBottom: 8 }}
+          style={{ width: '100%', marginBottom: 10, minHeight: 60 }}
         />
 
-        {error && <p style={{ color: 'red' }}>{error}</p>}
-        <button type="submit" style={{ width: '100%', padding: 10 }}>
+        {error && <p style={{ color: '#dc2626', marginBottom: 10 }}>{error}</p>}
+        <button type="submit" style={{ width: '100%' }}>
           Book Appointment
         </button>
       </form>
@@ -107,7 +107,7 @@ export default function Appointments() {
       {loading ? (
         <p>Loading...</p>
       ) : (
-        <table border="1" cellPadding="8" style={{ borderCollapse: 'collapse', width: '100%' }}>
+        <table style={{ width: '100%' }}>
           <thead>
             <tr>
               <th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th><th>Action</th>
@@ -122,7 +122,10 @@ export default function Appointments() {
                 <td>{new Date(a.appointment_date).toLocaleString()}</td>
                 <td>{a.status}</td>
                 <td>
-                  <button onClick={() => handleDelete(a.id)} style={{ color: 'red' }}>
+                  <button
+                    onClick={() => handleDelete(a.id)}
+                    style={{ background: '#dc2626', padding: '6px 12px' }}
+                  >
                     Delete
                   </button>
                 </td>
